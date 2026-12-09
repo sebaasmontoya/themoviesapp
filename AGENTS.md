@@ -2,7 +2,7 @@
 
 ## Project
 
-React, TypeScript, and Vite frontend that fetches movies and TV shows from TMDB through Axios.
+React, TypeScript, and Vite frontend that fetches movies and TV shows through the same-origin TMDB function and Axios.
 
 ## Commands
 
@@ -20,8 +20,9 @@ Before delivering changes, run at least `npm run lint` and `npm run build`. Rest
 ## Architecture
 
 - `src/App.tsx`: main application composition and routes.
-- `src/services/tmdb.ts`: configured Axios instance.
+- `src/services/tmdb.ts`: same-origin Axios instance.
 - `src/services/movieService.ts`: TMDB access functions.
+- `api/tmdb.ts`: allowlisted TMDB server function.
 - `src/types/movie.ts`: movie, TV, and API response types.
 - `src/assets`: assets imported by the application.
 - `public`: static files served by Vite.
@@ -29,7 +30,7 @@ Before delivering changes, run at least `npm run lint` and `npm run build`. Rest
 ## TMDB and Axios
 
 - Reuse the `tmdbApi` instance in `src/services/tmdb.ts`; do not create HTTP clients inside components.
-- Keep TMDB endpoints and parameters in `src/services/movieService.ts`.
+- Keep client resource names in `src/services/movieService.ts` and the upstream TMDB route allowlist in `api/tmdb.ts`.
 - Use Axios `params` instead of assembling query strings manually.
 - Type API responses with interfaces from `src/types/movie.ts`.
 - Keep HTTP calls out of JSX.
@@ -38,11 +39,11 @@ Before delivering changes, run at least `npm run lint` and `npm run build`. Rest
 
 ## Environment variables
 
-- Use `VITE_TMDB_ACCESS_TOKEN` for the TMDB read access token.
+- Use server-only `TMDB_ACCESS_TOKEN` for the TMDB read access token.
 - Never put a real token in TypeScript files, documentation, or logs.
 - Do not commit `.env`; it is excluded by `.gitignore`.
 - Keep `.env.example` free of credentials.
-- Remember that `VITE_*` values are exposed to browser clients; they are not backend secrets.
+- Never use a `VITE_*` variable for a credential; Vite exposes those values to browser clients.
 
 ## React and TypeScript
 

@@ -13,21 +13,26 @@ A responsive movie and TV discovery app built with React, TypeScript, Vite, Axio
 ## Getting started
 
 1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env` and replace the placeholder with your TMDB API Read Access Token.
+2. Copy `.env.example` to `.env` and set `TMDB_ACCESS_TOKEN` to your TMDB API Read Access Token.
 3. Start the development server with `npm run dev`.
 
-The token is sent from the browser to TMDB. A `VITE_*` environment variable is visible in the client bundle, so do not treat it as a server-side secret. Never commit `.env`.
+The browser calls the same-origin `/api/tmdb` route; the server function authenticates with TMDB. The Vite development server runs the same handler locally. Never commit `.env` or place a credential in a `VITE_*` variable, which would be exposed to browser clients.
 
 ## Checks
 
 ```bash
 npm run lint
+npm run test:api
 npm run build
 ```
 
+The API test uses Node.js 24's built-in TypeScript support and a mocked TMDB response; it never uses your real token.
+
 ## Deploying to Vercel
 
-Import the [GitHub repository](https://github.com/sebaasmontoya/themoviesapp) as a Vite project. Set `VITE_TMDB_ACCESS_TOKEN` in the project's environment variables for Production (and Preview if needed), then deploy. Vercel uses `npm run build` and serves the `dist` directory. The SPA rewrite in `vercel.json` keeps direct links to movie, TV, and person pages working after a reload.
+Import the [GitHub repository](https://github.com/sebaasmontoya/themoviesapp) as a Vite project. Set the server-only `TMDB_ACCESS_TOKEN` environment variable for Production and Preview before deploying those environments. Do not set a `VITE_` token. Vercel uses `npm run build`, serves `dist`, and runs `api/tmdb.ts` as a Function. The SPA rewrite in `vercel.json` excludes `/api` and keeps direct links to movie, TV, and person pages working after a reload.
+
+If migrating an existing deployment, add the new variable and verify the catalogue, search, and details on a Preview deployment first. Only then remove the old browser-exposed variable and rotate any token that was previously published.
 
 ## Stack
 
