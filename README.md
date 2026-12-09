@@ -32,7 +32,7 @@ The API test uses Node.js 24's built-in TypeScript support and a mocked TMDB res
 
 Import the [GitHub repository](https://github.com/sebaasmontoya/themoviesapp) as a Vite project. Set the server-only `TMDB_ACCESS_TOKEN` environment variable for Production and Preview before deploying those environments. Do not set a `VITE_` token. Vercel uses `npm run build`, serves `dist`, and runs `api/tmdb.ts` as a Function. The SPA rewrite in `vercel.json` excludes `/api` and keeps direct links to movie, TV, and person pages working after a reload.
 
-If migrating an existing deployment, add the new variable and verify the catalogue, search, and details on a Preview deployment first. Only then remove the old browser-exposed variable and rotate any token that was previously published.
+For an existing deployment, add `TMDB_ACCESS_TOKEN` to Preview, deploy this branch, and verify the catalogue, search, and details. Set the same variable for Production before merging, then verify the production deployment. Only after that should you remove the legacy `VITE_` variable. If its token was publicly exposed, configure a replacement token in `TMDB_ACCESS_TOKEN`, redeploy and verify, and only then revoke the old token.
 
 ## Stack
 
