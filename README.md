@@ -25,6 +25,10 @@ npm run lint
 npm run build
 ```
 
+## Deploying to Vercel
+
+Import the [GitHub repository](https://github.com/sebaasmontoya/themoviesapp) as a Vite project. Set `VITE_TMDB_ACCESS_TOKEN` in the project's environment variables for Production (and Preview if needed), then deploy. Vercel uses `npm run build` and serves the `dist` directory. The SPA rewrite in `vercel.json` keeps direct links to movie, TV, and person pages working after a reload.
+
 ## Stack
 
 - React Router for navigation
